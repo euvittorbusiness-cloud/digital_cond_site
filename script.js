@@ -19,7 +19,7 @@ const onScrollFrame = (fn) => {
 
 // ---------- Navegação: fica clara sobre as seções claras ----------
 const nav = document.getElementById("header");
-const darkSections = [...document.querySelectorAll(".hero, .section--dark, .section--blue")];
+const darkSections = [...document.querySelectorAll(".hero, .faixa, .section--dark, .section--blue")];
 
 const updateNav = () => {
   const y = 40;
@@ -44,25 +44,6 @@ if (prefersReducedMotion || !("IntersectionObserver" in window)) {
     });
   }, { rootMargin: "0px 0px -8% 0px" });
   reveals.forEach((el) => revealObserver.observe(el));
-}
-
-// ---------- Herói: a imagem cresce até ocupar a tela (efeito Apple) ----------
-const heroMedia = document.getElementById("heroMedia");
-if (heroMedia && gsapReady && !prefersReducedMotion) {
-  gsap.fromTo(heroMedia,
-    { scale: 0.86, borderRadius: 28 },
-    {
-      scale: 1.06,
-      borderRadius: 0,
-      ease: "none",
-      scrollTrigger: { trigger: "#heroStage", start: "top 85%", end: "bottom 40%", scrub: true },
-    }
-  );
-  gsap.to("#heroMedia img", {
-    yPercent: -8,
-    ease: "none",
-    scrollTrigger: { trigger: "#heroStage", start: "top bottom", end: "bottom top", scrub: true },
-  });
 }
 
 // ---------- Texto que acende palavra por palavra conforme a rolagem ----------

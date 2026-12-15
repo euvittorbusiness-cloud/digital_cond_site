@@ -173,10 +173,16 @@ a:focus-visible, button:focus-visible, .rail:focus-visible {
 
 /* ---------- Herói ---------- */
 .hero {
-  background: var(--black);
+  background:
+    radial-gradient(70% 55% at 50% 105%, rgba(40, 140, 199, 0.38) 0%, transparent 70%),
+    var(--black);
   color: #fff;
   text-align: center;
-  padding-top: clamp(120px, 16vh, 170px);
+  min-height: min(92vh, 860px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: clamp(110px, 14vh, 150px);
   overflow: hidden;
 }
 
@@ -192,24 +198,79 @@ a:focus-visible, button:focus-visible, .rail:focus-visible {
 }
 .hero__actions { display: flex; justify-content: center; align-items: center; gap: 22px; flex-wrap: wrap; }
 
-.hero__stage { padding: clamp(48px, 8vh, 80px) var(--pad) 0; }
-.hero__media {
-  max-width: 1280px;
-  margin: 0 auto;
-  border-radius: var(--radius);
-  overflow: hidden;
-  transform-origin: 50% 0;
-  will-change: transform;
-  backface-visibility: hidden;
-}
-.hero__media img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; object-position: 60% 50%; }
+.hero__trust { color: #86868B; font-size: 14px; padding: clamp(40px, 7vh, 72px) var(--pad) 40px; margin: 0; }
 
-.hero__trust { color: #86868B; font-size: 14px; padding: 28px var(--pad) 56px; margin: 0; }
+/* ---------- Faixa "Assista ao vídeo": duas fitas cruzadas passando ---------- */
+.faixa {
+  position: relative;
+  display: block;
+  height: clamp(150px, 16vw, 210px);
+  background: var(--black);
+  overflow: hidden;
+  text-decoration: none;
+}
+/* Ponta da dobra do vídeo subindo em "V" invertido, como na referência */
+.faixa::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #3E9BD3;
+  clip-path: polygon(0 100%, 0 92%, 50% 66%, 100% 92%, 100% 100%);
+}
+.faixa__fita {
+  position: absolute;
+  left: -5%;
+  width: 110%;
+  top: 40%;
+  display: block;
+  overflow: hidden;
+  background: var(--black);
+  border-block: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 10px 0;
+  z-index: 1;
+}
+.faixa__fita--frente { z-index: 2; transform: translateY(-62%) rotate(-2.6deg); }
+.faixa__fita--tras { transform: translateY(-38%) rotate(2.6deg); }
+.faixa__fita--tras .faixa__item { opacity: 0.5; }
+
+.faixa__trilho {
+  display: flex;
+  width: max-content;
+  animation: faixa-anda 38s linear infinite;
+}
+.faixa__fita--tras .faixa__trilho { animation-direction: reverse; animation-duration: 44s; }
+
+.faixa__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 22px;
+  color: #fff;
+  font: 700 clamp(1.15rem, 2vw, 1.6rem)/1 "Barlow Condensed", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.faixa__item i {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 22px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--blue-light), var(--blue-dark));
+  color: #fff;
+}
+.faixa:hover .faixa__trilho { animation-play-state: paused; }
+
+@keyframes faixa-anda {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
 
 /* ---------- Vídeo (inspirado no print de referência) ---------- */
 .video {
   background:
-    radial-gradient(120% 70% at 50% 0%, #7CC3EA 0%, transparent 70%),
+    radial-gradient(90% 55% at 50% 38%, rgba(124, 195, 234, 0.75) 0%, transparent 70%),
     linear-gradient(180deg, #3E9BD3 0%, #8DCAEC 100%);
   padding: clamp(72px, 10vw, 120px) 0 clamp(64px, 9vw, 110px);
   text-align: center;
@@ -790,7 +851,6 @@ a:focus-visible, button:focus-visible, .rail:focus-visible {
 @media (max-width: 640px) {
   .pains { grid-template-columns: minmax(0, 1fr); }
   .steps { grid-template-columns: minmax(0, 1fr); }
-  .hero__media img { aspect-ratio: 4 / 5; object-position: 70% 50%; }
   .video__sticker { left: -6px; top: -26px; }
   .video__poster { width: 34%; transform: translateY(-18%); }
   .video__play { bottom: 7%; padding-left: 16px; min-height: 50px; }
@@ -809,5 +869,6 @@ a:focus-visible, button:focus-visible, .rail:focus-visible {
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .mascote { animation: none; }
   .scrub .w { opacity: 1; }
+  .faixa__trilho { animation: none; }
   .tile, .btn { transition: none; }
 }
