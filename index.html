@@ -33,35 +33,13 @@
 
 <main id="topo">
 
-  <!-- DOBRA 1 — HERÓI (diagramação inspirada na referência: imagem central, título com destaque, botão em pílula) -->
+  <!-- DOBRA 1 — HERÓI (foto de fundo, título com destaque e botão em pílula) -->
   <section class="hero" id="hero">
-    <div class="hero__ghosts" aria-hidden="true">
-      <div class="hero__col hero__col--l">
-        <span class="hcard hcard--a"><span class="tg" aria-hidden="true"><span>ON</span></span><b>Financeiro:<br>on</b></span>
-        <span class="hcard hcard--b"><span class="tg" aria-hidden="true"><span>ON</span></span><b>Assembleia:<br>on</b></span>
-        <span class="hcard hcard--w"><span class="tg" aria-hidden="true"><span>ON</span></span><b>Documentos:<br>on</b></span>
-        <span class="hcard hcard--c"><span class="tg" aria-hidden="true"><span>ON</span></span><b>Garantidora:<br>on</b></span>
-      </div>
-      <div class="hero__col hero__col--r">
-        <span class="hcard hcard--d"><span class="tg" aria-hidden="true"><span>ON</span></span><b>Suporte:<br>on</b></span>
-        <span class="hcard hcard--a"><span class="tg" aria-hidden="true"><span>ON</span></span><b>Transição:<br>on</b></span>
-        <span class="hcard hcard--c"><span class="tg" aria-hidden="true"><span>ON</span></span><b>Boletos:<br>on</b></span>
-        <span class="hcard hcard--w"><span class="tg" aria-hidden="true"><span>ON</span></span><b>Prestação de contas:<br>on</b></span>
-      </div>
-    </div>
-
-    <div class="hero__visual">
-      <span class="hero__panel" aria-hidden="true"></span>
-      <!--
-        IMAGEM DO TOPO: quando a foto gerada no ChatGPT estiver pronta, salve em assets/hero-pessoa.png
-        (fundo transparente) e troque o src abaixo por "assets/hero-pessoa.png".
-        Enquanto isso, o mascote ocupa o lugar.
-      -->
-      <img class="hero__img hero__img--mascote" src="assets/mascote.webp" width="1203" height="1307" alt="Mascote da Digital Cond segurando um celular">
-      <span class="hero__badge hero__badge--marca" aria-hidden="true">Digital Cond <span class="tg" aria-hidden="true"><span>ON</span></span></span>
-      <span class="hero__badge hero__badge--canto" aria-hidden="true">Administração<br>100% digital</span>
-      <span class="hero__badge hero__badge--pill" aria-hidden="true">100% online <span class="tg" aria-hidden="true"><span>ON</span></span></span>
-    </div>
+    <!-- Foto de fundo: horizontal no computador, vertical no celular -->
+    <picture class="hero__bg" aria-hidden="true">
+      <source media="(max-width: 640px)" srcset="assets/hero-mobile.webp" width="1000" height="1249">
+      <img src="assets/hero-desktop.webp" width="1672" height="941" alt="" fetchpriority="high">
+    </picture>
 
     <div class="hero__text">
       <h1 class="hero__title reveal"><mark>Ser síndico não significa</mark> sacrificar a sua vida. <em>Nós cuidamos da gestão,</em> o seu tempo volta pra você.</h1>
