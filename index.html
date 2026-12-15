@@ -3,214 +3,279 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Digital Cond — Administração de condomínios em João Pessoa</title>
-<meta name="description" content="A Digital Cond administra condomínios nos Bancários, Gramame, Geisel e Valentina. Financeiro, assembleia, cobrança e documentação, tudo online, com resposta rápida e mensalidade a partir de R$300.">
+<title>Digital Cond | Administração de condomínios 100% online</title>
+<meta name="description" content="A Digital Cond administra condomínios de forma 100% online: financeiro, assembleias, documentação e suporte ao síndico, com resposta rápida e mensalidade a partir de R$ 300.">
 <link rel="icon" type="image/png" href="assets/logo-simbolo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
-<header class="header" id="header">
-  <div class="container header__inner">
-    <a href="#topo" class="brand">
+<!-- Navegação em pílula flutuante (estilo Apple) -->
+<header class="nav" id="header">
+  <div class="nav__pill">
+    <a href="#topo" class="brand" aria-label="Digital Cond, voltar ao topo">
       <img src="assets/logo-simbolo.png" alt="" class="brand__icon">
       <img src="assets/logo-tipografia.png" alt="Digital Cond" class="brand__word">
     </a>
-    <a class="btn btn--primary btn--small header__whatsapp" href="https://wa.me/558399277906?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20a%20Digital%20Cond." target="_blank" rel="noopener">
-      Falar no WhatsApp
-    </a>
+    <nav class="nav__links" aria-label="Seções">
+      <a href="#video">Como funciona</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#planos">Planos</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <a class="btn btn--primary btn--small" href="https://wa.me/558399277906?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20a%20Digital%20Cond." target="_blank" rel="noopener">Falar no WhatsApp</a>
   </div>
 </header>
 
 <main id="topo">
 
   <!-- DOBRA 1 — HERÓI -->
-  <section class="hero hero--photo" id="hero">
-    <div class="hero__bg" id="heroBg" style="background-image: url('assets/hero-bg.png');"></div>
-    <div class="hero__overlay"></div>
-    <div class="container hero__inner">
-      <p class="eyebrow">Administração de condomínios em João Pessoa</p>
+  <section class="hero" id="hero">
+    <div class="hero__text">
+      <p class="eyebrow reveal">Administração de condomínios 100% online</p>
+      <h1 class="hero__title reveal">Ser síndico não significa sacrificar a sua vida.</h1>
+      <p class="hero__sub reveal">
+        A Digital Cond administra o seu condomínio de forma 100% online. Financeiro,
+        assembleias e documentação resolvidos sem papel e sem fila, com resposta rápida
+        e um custo que cabe no orçamento do condomínio.
+      </p>
+      <div class="hero__actions reveal">
+        <a class="btn btn--primary" href="https://wa.me/558399277906?text=Ol%C3%A1!%20Quero%20pedir%20uma%20proposta%20pra%20administra%C3%A7%C3%A3o%20do%20meu%20condom%C3%ADnio." target="_blank" rel="noopener">Pedir proposta no WhatsApp</a>
+        <a class="link-arrow" href="#video">Ver como funciona <span aria-hidden="true">›</span></a>
+      </div>
+    </div>
+    <div class="hero__stage" id="heroStage">
+      <div class="hero__media" id="heroMedia">
+        <img src="assets/hero-bg.png" alt="Prédio residencial à noite com trilhas de circuito digital nas fachadas">
+      </div>
+    </div>
+    <p class="hero__trust">Proposta em até 24h · Sem fidelidade · Atendimento direto com quem administra</p>
+  </section>
 
-      <h1 class="hero__title">Ser síndico não precisa tomar a sua vida.</h1>
+  <!-- DOBRA 2 — VÍDEO DE APRESENTAÇÃO -->
+  <section class="video" id="video">
+    <div class="container">
+      <h2 class="video__title reveal">
+        <mark>Em poucos minutos</mark> vou te explicar como funciona o nosso trabalho,
+        a nossa estratégia e como vamos te ajudar <u>desde o primeiro dia</u>
+        da nossa assessoria.
+      </h2>
 
-      <p class="hero__sub">
-        A Digital Cond administra condomínios nos Bancários, Gramame, Geisel e Valentina.
-        Financeiro, assembleia, cobrança e documentação — tudo resolvido online, com resposta
-        rápida e um custo que cabe no orçamento de condomínio de verdade.
+      <div class="video__frame-wrap reveal">
+        <span class="video__sticker" aria-hidden="true">Sem papel,<br>sem fila</span>
+        <!--
+          VÍDEO: quando estiver pronto, coloque o endereço em data-video.
+          Aceita arquivo .mp4 (ex.: assets/apresentacao.mp4) ou link do YouTube (ex.: https://www.youtube.com/watch?v=XXXX).
+        -->
+        <div class="video__frame" id="videoFrame" data-video="">
+          <img class="video__poster" src="assets/mascote.webp" alt="">
+          <button class="video__play" id="videoPlay" type="button">
+            <span>Clique e <b>assista</b></span>
+            <span class="video__play-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            </span>
+          </button>
+          <p class="video__soon" id="videoSoon" role="status"></p>
+        </div>
+        <span class="video__layer video__layer--1" aria-hidden="true"></span>
+        <span class="video__layer video__layer--2" aria-hidden="true"></span>
+        <span class="video__layer video__layer--3" aria-hidden="true"></span>
+      </div>
+
+      <div class="video__cta reveal">
+        <a class="btn btn--dark" href="https://wa.me/558399277906?text=Ol%C3%A1!%20Assisti%20o%20v%C3%ADdeo%20e%20quero%20uma%20proposta%20pro%20meu%20condom%C3%ADnio." target="_blank" rel="noopener">
+          Quero uma proposta pro meu condomínio
+          <span class="btn__dot" aria-hidden="true">›</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOBRA 3 — A DOR -->
+  <section class="section section--light" id="dor">
+    <div class="container">
+      <div class="head head--center">
+        <p class="eyebrow eyebrow--dark reveal">Se você é síndico, já viveu isso</p>
+        <h2 class="reveal">Você virou o bombeiro do prédio.<br>E não era pra ser assim.</h2>
+        <p class="lead reveal">Ninguém aceita ser síndico pra passar o dia resolvendo problema que era da administradora.</p>
+      </div>
+
+      <ul class="pains">
+        <li class="pain reveal"><b>Resposta lenta</b>Você manda mensagem pra administradora e a resposta vem dois dias depois, quando vem.</li>
+        <li class="pain reveal"><b>Caixa no vermelho</b>A inadimplência sobe todo mês e o caixa nunca fecha. Sobra pro condomínio e sobra pra você.</li>
+        <li class="pain reveal"><b>Planilha que ninguém entende</b>Chega a prestação de contas, ninguém entende aquela planilha, e o morador acha que o dinheiro sumiu.</li>
+        <li class="pain reveal"><b>Papel na mão</b>Pra resolver qualquer coisa é ir até o escritório, no horário deles, com papel na mão.</li>
+        <li class="pain pain--wide reveal"><b>Reclamação a qualquer hora</b>Você mora aqui. Então a reclamação te encontra no elevador, no portão, no grupo do WhatsApp, a qualquer hora.</li>
+      </ul>
+
+      <p class="statement reveal">O problema não é o condomínio. <span>É estar mal administrado.</span></p>
+    </div>
+  </section>
+
+  <!-- DOBRA 4 — COMO TRABALHAMOS -->
+  <section class="section section--blue" id="como-funciona">
+    <div class="container">
+      <div class="head head--center">
+        <p class="eyebrow reveal">Como trabalhamos</p>
+        <h2 class="reveal">Administração séria, feita pra quem mora aqui.</h2>
+      </div>
+
+      <p class="scrub" data-scrub>
+        A Digital Cond nasceu enxuta de propósito. Sem escritório caro, sem camada de
+        burocracia, sem processo que existe só pra justificar o preço. O que sobra dessa
+        economia volta em duas coisas: mensalidade menor pro condomínio e atenção de
+        verdade pro síndico. Você não fala com atendente. Fala com quem administra o seu condomínio.
       </p>
 
-      <div class="hero__actions">
-        <a class="btn btn--primary" href="https://wa.me/558399277906?text=Ol%C3%A1!%20Quero%20pedir%20uma%20proposta%20pra%20administra%C3%A7%C3%A3o%20do%20meu%20condom%C3%ADnio." target="_blank" rel="noopener">
-          Pedir proposta no WhatsApp
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="btn btn--outline" href="#como-funciona">
-          Ver como funciona
-        </a>
-      </div>
-
-      <p class="hero__trust">Proposta em até 24h · Sem fidelidade · Atendimento direto com quem administra</p>
-    </div>
-  </section>
-
-  <!-- DOBRA 2 — A DOR -->
-  <section class="section" id="dor">
-    <div class="container">
-      <p class="eyebrow eyebrow--dark">Se você é síndico, já viveu isso</p>
-      <h2>Você virou o bombeiro do prédio — e não era pra ser assim.</h2>
-
-      <div class="dor__content reveal-group">
-        <p class="section-intro reveal-item">Ninguém aceita ser síndico pra passar o dia resolvendo problema que era da administradora.</p>
-
-        <ul class="pain-list">
-          <li class="reveal-item">Você manda mensagem pra administradora e a resposta vem dois dias depois — quando vem.</li>
-          <li class="reveal-item">A inadimplência sobe todo mês e ninguém cobra de verdade. Sobra pro caixa e sobra pra você.</li>
-          <li class="reveal-item">Chega a prestação de contas, ninguém entende aquela planilha, e o morador acha que o dinheiro sumiu.</li>
-          <li class="reveal-item">Pra resolver qualquer coisa é ir até o escritório, no horário deles, com papel na mão.</li>
-          <li class="reveal-item">Você mora aqui. Então a reclamação te encontra no elevador, no portão, no grupo do WhatsApp — a qualquer hora.</li>
-        </ul>
-
-        <p class="pain-closing reveal-item">O problema não é o condomínio. É estar mal administrado.</p>
+      <div class="stats">
+        <div class="stat reveal"><span class="stat__small">Resposta no</span><strong>mesmo dia útil</strong></div>
+        <div class="stat reveal"><span class="stat__small">Proposta em até</span><strong>24 horas</strong></div>
+        <div class="stat reveal"><span class="stat__small">Fidelidade</span><strong>nenhuma</strong></div>
+        <div class="stat reveal"><span class="stat__small">Assembleia com</span><strong>voto online</strong></div>
       </div>
     </div>
   </section>
 
-  <!-- DOBRA 3 — A VIRADA -->
-  <section class="section section--dark" id="como-funciona">
-    <div class="container">
-      <p class="eyebrow">Como a gente trabalha</p>
-      <h2>Administração séria, feita pra quem mora aqui.</h2>
-
-      <div class="grid grid--como reveal-group">
-        <div class="narrative">
-          <p class="reveal-item">
-            A Digital Cond nasceu enxuta de propósito. Sem escritório caro, sem camada de
-            burocracia, sem processo que existe só pra justificar o preço. O que sobra dessa
-            economia volta em duas coisas: mensalidade menor pro condomínio e atenção de
-            verdade pro síndico.
-          </p>
-          <p class="reveal-item">Você não fala com atendente. Fala com quem administra o seu condomínio.</p>
-        </div>
-
-        <div class="indicators">
-          <div class="indicator reveal-item">Resposta no mesmo dia útil</div>
-          <div class="indicator reveal-item">Sem fidelidade</div>
-          <div class="indicator reveal-item">Assembleia com voto online</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- DOBRA 5 — O QUE ESTÁ INCLUSO -->
+  <!-- DOBRA 5 — O QUE FAZEMOS (carrossel) -->
   <section class="section" id="incluso">
     <div class="container">
-      <p class="eyebrow eyebrow--dark">O que fazemos</p>
-      <h2>Nenhum extra, nenhuma surpresa na fatura.</h2>
-      <div class="grid grid--6col">
-        <div class="card card--reveal span-2">
-          <span class="card__accent"></span>
-          <h3>Gestão financeira</h3>
-          <p>Emissão de boletos, pagamento de contas, folha dos funcionários, controle de inadimplência e prestação de contas mensal — em linguagem que o morador entende, não em planilha de contador.</p>
-        </div>
-        <div class="card card--reveal span-2">
-          <span class="card__accent"></span>
-          <h3>Cobrança de inadimplentes</h3>
-          <p>A gente cobra. Régua de cobrança ativa, acordo de parcelamento e encaminhamento jurídico quando precisa. Inadimplência que ninguém persegue vira buraco no caixa.</p>
-        </div>
-        <div class="card card--reveal span-2">
-          <span class="card__accent"></span>
-          <h3>Assembleias</h3>
-          <p>Convocação, condução e ata registrada. Presencial ou virtual — com voto online, quórum fica muito mais fácil de fechar.</p>
-        </div>
-        <div class="card card--reveal span-3">
-          <span class="card__accent"></span>
-          <h3>Documentação e obrigações legais</h3>
-          <p>Convenção, regimento, atas, certidões e obrigações trabalhistas organizadas e em dia. Se precisar de qualquer documento, é uma mensagem.</p>
-        </div>
-        <div class="card card--reveal span-3">
-          <span class="card__accent"></span>
-          <h3>Suporte pro síndico</h3>
-          <p>Dúvida de convenção, conflito entre moradores, orientação de multa. Você não decide sozinho.</p>
-        </div>
+      <div class="head head--row">
+        <h2 class="reveal">O que fazemos.<br><span class="muted">Nenhum extra, nenhuma surpresa na fatura.</span></h2>
+      </div>
+    </div>
+
+    <div class="rail" id="rail" tabindex="0" aria-label="Serviços incluídos">
+      <article class="tile tile--a">
+        <p class="tile__tag">Financeiro</p>
+        <h3>Gestão financeira</h3>
+        <p>Emissão de boletos, pagamento de contas, folha dos funcionários, controle de inadimplência e prestação de contas mensal, em linguagem que o morador entende, não em planilha de contador.</p>
+      </article>
+      <article class="tile tile--b">
+        <p class="tile__tag">Segurança</p>
+        <h3>Garantidora de condomínio</h3>
+        <p>Auxiliamos o condomínio na escolha e contratação de uma garantidora, trazendo mais segurança e previsibilidade para a gestão financeira.</p>
+      </article>
+      <article class="tile tile--c">
+        <p class="tile__tag">Decisões</p>
+        <h3>Assembleias</h3>
+        <p>Convocação, condução e ata registrada. Presencial ou virtual. Com voto online, o quórum fica muito mais fácil de fechar.</p>
+      </article>
+      <article class="tile tile--d">
+        <p class="tile__tag">Organização</p>
+        <h3>Documentação e obrigações legais</h3>
+        <p>Convenção, regimento, atas, certidões e obrigações trabalhistas organizadas e em dia. Se precisar de qualquer documento, é uma mensagem.</p>
+      </article>
+      <article class="tile tile--e">
+        <p class="tile__tag">Do seu lado</p>
+        <h3>Suporte pro síndico</h3>
+        <p>Dúvida de convenção, conflito entre moradores, orientação de multa. Você não decide sozinho.</p>
+      </article>
+    </div>
+
+    <div class="container rail__controls">
+      <button class="rail__btn" type="button" data-dir="-1" aria-label="Serviço anterior">‹</button>
+      <button class="rail__btn" type="button" data-dir="1" aria-label="Próximo serviço">›</button>
+    </div>
+  </section>
+
+  <!-- DOBRA 6 — TUDO EM UM ÚNICO LUGAR (serviços + benefícios) -->
+  <section class="tudo" id="servicos">
+    <div class="tudo__ghosts" aria-hidden="true">
+      <span class="ghost ghost--1">Financeiro:<br>em dia</span>
+      <span class="ghost ghost--2">Assembleia:<br>online</span>
+      <span class="ghost ghost--3">Síndico:<br>tranquilo</span>
+      <span class="ghost ghost--4">Documentos:<br>em ordem</span>
+    </div>
+
+    <div class="container tudo__inner">
+      <h2 class="tudo__title reveal"><span>Tudo do seu condomínio, em um <em>único lugar!</em></span></h2>
+
+      <div class="tudo__card reveal">
+        <p class="tudo__label">O que você <em>recebe:</em></p>
+
+        <ul class="pills">
+          <li><span class="pill pill--a">Gestão financeira</span><span class="pill pill--o">Boletos e contas em dia</span></li>
+          <li><span class="pill pill--b">Prestação de contas</span><span class="pill pill--o">Linguagem que o morador entende</span></li>
+          <li><span class="pill pill--w">Assembleias</span><span class="pill pill--o">Voto online</span></li>
+          <li><span class="pill pill--c">Garantidora</span><span class="pill pill--o">Caixa previsível</span></li>
+          <li><span class="pill pill--a">Documentação</span><span class="pill pill--o">Tudo organizado e em dia</span></li>
+          <li><span class="pill pill--b">Suporte ao síndico</span><span class="pill pill--o">Você não decide sozinho</span></li>
+          <li><span class="pill pill--w">Transição</span><span class="pill pill--o">Nós cuidamos da troca</span></li>
+        </ul>
+
+        <p class="tudo__bonus"><em>+ Sem custo extra:</em> sem taxa de implantação, sem cobrança por boleto emitido e sem custo extra por assembleia.</p>
+      </div>
+
+      <div class="tudo__strip reveal">
+        <span class="tudo__layer tudo__layer--1" aria-hidden="true"></span>
+        <span class="tudo__layer tudo__layer--2" aria-hidden="true"></span>
+        <p>
+          <em class="k1">Proposta</em> em até 24h ·
+          <em class="k2">100% online</em> ·
+          Resposta no <em class="k3">mesmo dia útil</em> ·
+          <em class="k1">Sem</em> fidelidade
+        </p>
       </div>
     </div>
   </section>
 
-  <!-- DOBRA 6 — BLOCO DE BAIRROS (prova social fica pra quando tiver depoimento/logo real) -->
-  <section class="bairros">
+  <!-- DOBRA 7 — 100% ONLINE -->
+  <section class="online">
     <div class="container">
-      <p class="bairros__text reveal-group">
-        Atendemos condomínios nos Bancários, Gramame, Geisel e Valentina. Somos daqui.
-        Conhecemos o perfil desses condomínios, o que costuma dar problema e o que
-        realmente funciona neles.
+      <p class="online__big reveal">Somos 100% online.</p>
+      <p class="online__text reveal">
+        Administramos condomínios em qualquer lugar do Brasil, com a mesma resposta rápida
+        e o mesmo atendimento direto com quem cuida do seu prédio.
       </p>
     </div>
   </section>
 
-  <!-- DOBRA 7 — PLANOS -->
-  <section class="section" id="planos">
+  <!-- DOBRA 8 — PLANOS -->
+  <section class="section section--light" id="planos">
     <div class="container">
-      <p class="eyebrow eyebrow--dark">Planos</p>
-      <h2>Um preço justo pro tamanho do seu condomínio.</h2>
+      <div class="head head--center">
+        <p class="eyebrow eyebrow--dark reveal">Planos</p>
+        <h2 class="reveal">Um preço justo pro tamanho do seu condomínio.</h2>
+      </div>
 
-      <div class="pricing-card reveal-group">
-        <p class="pricing-card__label">A partir de</p>
-        <p class="pricing-card__price">
-          <span class="pricing-card__currency">R$</span>300<span class="pricing-card__period">/mês</span>
-        </p>
+      <div class="price reveal">
+        <p class="price__label">A partir de</p>
+        <p class="price__value"><span class="price__cur">R$</span>300<span class="price__per">/mês</span></p>
         <p>Nossa mensalidade varia conforme o número de unidades. Sem taxa de implantação, sem cobrança por boleto emitido, sem custo extra por assembleia.</p>
-        <p>O que a gente cobra a menos não sai da qualidade da gestão. Sai da estrutura que a gente escolheu não ter.</p>
-        <a class="btn btn--primary" href="https://wa.me/558399277906?text=Ol%C3%A1!%20Quero%20simular%20o%20valor%20da%20administra%C3%A7%C3%A3o%20pro%20meu%20condom%C3%ADnio." target="_blank" rel="noopener">
-          Simular o valor do meu condomínio
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
+        <p class="muted">O que cobramos a menos não sai da qualidade da gestão. Sai da estrutura que escolhemos não ter.</p>
+        <a class="btn btn--primary" href="https://wa.me/558399277906?text=Ol%C3%A1!%20Quero%20simular%20o%20valor%20da%20administra%C3%A7%C3%A3o%20pro%20meu%20condom%C3%ADnio." target="_blank" rel="noopener">Simular o valor do meu condomínio</a>
       </div>
     </div>
   </section>
 
-  <!-- DOBRA 8 — A TRANSIÇÃO -->
+  <!-- DOBRA 9 — A TRANSIÇÃO -->
   <section class="section section--dark" id="transicao">
     <div class="container">
-      <p class="eyebrow">Trocar é mais simples do que parece</p>
-      <h2>A gente faz a mudança. Você só aprova.</h2>
-      <div class="grid grid--6col reveal-group">
-        <div class="feature reveal-item span-2">
-          <div class="card__num">1</div>
-          <h3>Conversa inicial</h3>
-          <p>Você conta como está hoje e a gente entende o tamanho e as pendências do condomínio. Sem compromisso.</p>
-        </div>
-        <div class="feature reveal-item span-2">
-          <div class="card__num">2</div>
-          <h3>Proposta em até 24h</h3>
-          <p>Valor fechado, escopo por escrito, sem letra miúda.</p>
-        </div>
-        <div class="feature reveal-item span-2">
-          <div class="card__num">3</div>
-          <h3>Assembleia de aprovação</h3>
-          <p>A gente prepara a convocação e conduz a assembleia. É o condomínio que decide, não o síndico sozinho.</p>
-        </div>
-        <div class="feature reveal-item span-3">
-          <div class="card__num">4</div>
-          <h3>Transição</h3>
-          <p>Buscamos a documentação com a administradora anterior, transferimos as contas e organizamos o que estiver pendente.</p>
-        </div>
-        <div class="feature reveal-item span-3">
-          <div class="card__num">5</div>
-          <h3>Primeiro mês acompanhado</h3>
-          <p>Boleto novo, painel liberado, moradores avisados. E a gente do lado até rodar redondo.</p>
-        </div>
+      <div class="head head--center">
+        <p class="eyebrow reveal">Trocar é mais simples do que parece</p>
+        <h2 class="reveal">Nós fazemos a mudança.<br><span class="muted">Você só aprova.</span></h2>
       </div>
+      <ol class="steps">
+        <li class="step reveal"><span class="step__n">1</span><h3>Conversa inicial</h3><p>Você conta como está hoje e nós entendemos o tamanho e as pendências do condomínio. Sem compromisso.</p></li>
+        <li class="step reveal"><span class="step__n">2</span><h3>Proposta em até 24h</h3><p>Valor fechado, escopo por escrito, sem letra miúda.</p></li>
+        <li class="step reveal"><span class="step__n">3</span><h3>Assembleia de aprovação</h3><p>Nós preparamos a convocação e conduzimos a assembleia. É o condomínio que decide, não o síndico sozinho.</p></li>
+        <li class="step reveal"><span class="step__n">4</span><h3>Transição</h3><p>Buscamos a documentação com a administradora anterior, transferimos as contas e organizamos o que estiver pendente.</p></li>
+        <li class="step reveal"><span class="step__n">5</span><h3>Primeiro mês acompanhado</h3><p>Boleto novo, painel liberado, moradores avisados. E nós ao seu lado até tudo rodar redondo.</p></li>
+      </ol>
     </div>
   </section>
 
-  <!-- DOBRA 9 — FAQ -->
+  <!-- DOBRA 10 — FAQ -->
   <section class="section" id="faq">
     <div class="container">
-      <p class="eyebrow eyebrow--dark">Perguntas frequentes</p>
-      <h2>Perguntas que todo síndico faz</h2>
+      <div class="head head--center">
+        <p class="eyebrow eyebrow--dark reveal">Perguntas frequentes</p>
+        <h2 class="reveal">Perguntas que todo síndico faz.</h2>
+      </div>
 
       <div class="faq-list">
         <div class="faq-item is-open">
@@ -219,7 +284,7 @@
             <span class="faq-item__icon" aria-hidden="true"></span>
           </button>
           <div class="faq-item__a">
-            <p>A gestão do dia a dia é online porque é mais rápido assim. Mas assembleia, reunião de conselho e o que exigir presença, a gente está lá. Somos de João Pessoa.</p>
+            <p>Sim, a gestão é 100% online, e é isso que deixa tudo mais rápido e mais acessível. Assembleias e reuniões de conselho podem ser feitas por videochamada, com voto online. Se surgir algo que exija presença, combinamos a melhor forma de resolver.</p>
           </div>
         </div>
 
@@ -229,7 +294,7 @@
             <span class="faq-item__icon" aria-hidden="true"></span>
           </button>
           <div class="faq-item__a">
-            <p>Não. Se a gente não estiver entregando, você não fica preso por contrato.</p>
+            <p>Não. Se não estivermos entregando, você não fica preso por contrato.</p>
           </div>
         </div>
 
@@ -239,7 +304,7 @@
             <span class="faq-item__icon" aria-hidden="true"></span>
           </button>
           <div class="faq-item__a">
-            <p>A gente cuida do processo: solicita a documentação, transfere as contas e organiza as pendências. Sua parte é aprovar em assembleia.</p>
+            <p>Nós cuidamos do processo: solicitamos a documentação, transferimos as contas e organizamos as pendências. Sua parte é aprovar em assembleia.</p>
           </div>
         </div>
 
@@ -255,11 +320,11 @@
 
         <div class="faq-item">
           <button class="faq-item__q" aria-expanded="false">
-            <span>Vocês cobram os inadimplentes de verdade?</span>
+            <span>Vocês fazem a cobrança dos inadimplentes?</span>
             <span class="faq-item__icon" aria-hidden="true"></span>
           </button>
           <div class="faq-item__a">
-            <p>Sim, com régua de cobrança ativa, acordo de parcelamento e encaminhamento jurídico quando necessário. Cobrança é o que mais impacta o caixa — não dá pra tratar como detalhe.</p>
+            <p>Não fazemos a cobrança diretamente. Auxiliamos o condomínio na escolha e contratação de uma garantidora, trazendo mais segurança e previsibilidade para a gestão financeira.</p>
           </div>
         </div>
 
@@ -269,7 +334,7 @@
             <span class="faq-item__icon" aria-hidden="true"></span>
           </button>
           <div class="faq-item__a">
-            <p>Compensa. Condomínio menor é exatamente quem as administradoras grandes deixam de lado — e é pra quem a gente foi feita.</p>
+            <p>Compensa. Condomínio menor é exatamente quem as administradoras grandes deixam de lado, e foi pra ele que a Digital Cond nasceu.</p>
           </div>
         </div>
 
@@ -286,15 +351,15 @@
     </div>
   </section>
 
-  <!-- DOBRA 10 — CTA FINAL -->
+  <!-- DOBRA 11 — CTA FINAL -->
   <section class="cta-final">
     <div class="container cta-final__inner">
-      <h2>Vamos tirar a gestão do condomínio das suas costas?</h2>
-      <p>Conta pra gente como está hoje o seu condomínio. Em até 24h você recebe uma proposta com valor fechado — sem compromisso e sem enrolação.</p>
-      <a class="btn btn--light" href="https://wa.me/558399277906?text=Ol%C3%A1!%20Quero%20pedir%20uma%20proposta%20pra%20administra%C3%A7%C3%A3o%20do%20meu%20condom%C3%ADnio." target="_blank" rel="noopener">
+      <h2 class="reveal">Vamos transformar o seu condomínio em 100% digital?</h2>
+      <p class="reveal">Conte como está hoje o seu condomínio. Em até 24h você recebe uma proposta com valor fechado.</p>
+      <a class="btn btn--light reveal" href="https://wa.me/558399277906?text=Ol%C3%A1!%20Quero%20pedir%20uma%20proposta%20pra%20administra%C3%A7%C3%A3o%20do%20meu%20condom%C3%ADnio." target="_blank" rel="noopener">
         Falar com a Digital Cond no WhatsApp
       </a>
-      <p class="cta-final__micro">Atendimento de segunda a sexta, 8h às 18h · Bancários · Gramame · Geisel · Valentina</p>
+      <p class="cta-final__micro">Atendimento de segunda a sexta, 8h às 18h</p>
     </div>
   </section>
 
@@ -303,22 +368,31 @@
 <footer class="footer">
   <div class="container footer__inner">
     <img src="assets/logo-simbolo.png" alt="" class="footer__icon">
-    <p>Digital Cond — Administradora de Condomínios</p>
-    <p class="footer__sub">Administração de condomínios em João Pessoa/PB.</p>
+    <p>Digital Cond · Administradora de Condomínios</p>
+    <p class="footer__sub">Administração de condomínios 100% online, para todo o Brasil.</p>
     <a href="https://wa.me/558399277906" target="_blank" rel="noopener">(83) 9927-7906</a>
     <a href="https://instagram.com/digital.cond" target="_blank" rel="noopener">@digital.cond</a>
   </div>
 </footer>
 
+<button class="mascote" id="mascote" type="button" aria-label="Mascote da Digital Cond">
+  <span class="mascote__corpo">
+    <img src="assets/mascote.webp" alt="" width="1203" height="1307">
+    <span class="mascote__palpebra mascote__palpebra--esq"></span>
+    <span class="mascote__palpebra mascote__palpebra--dir"></span>
+  </span>
+  <span class="mascote__balao" aria-hidden="true">Oi! Qualquer dúvida, é só chamar no WhatsApp.</span>
+</button>
+
 <a class="whatsapp-float" href="https://wa.me/558399277906?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20a%20Digital%20Cond." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
   <svg viewBox="0 0 32 32" width="22" height="22" fill="currentColor" aria-hidden="true">
-    <path d="M16.004 2.667c-7.363 0-13.333 5.97-13.333 13.333 0 2.353.615 4.56 1.69 6.475L2.667 29.333l6.99-1.833a13.27 13.27 0 0 0 6.347 1.617h.006c7.363 0 13.333-5.97 13.333-13.333S23.367 2.667 16.004 2.667zm0 24.093a11.06 11.06 0 0 1-5.64-1.548l-.404-.24-4.148 1.088 1.108-4.044-.264-.415a11.06 11.06 0 0 1-1.696-5.9c0-6.13 4.99-11.12 11.128-11.12 6.13 0 11.12 4.99 11.12 11.12 0 6.13-4.99 11.06-11.204 11.06zm6.096-8.32c-.334-.167-1.976-.975-2.282-1.086-.306-.11-.53-.167-.752.167-.223.334-.865 1.086-1.06 1.31-.195.223-.39.25-.724.083-.334-.167-1.41-.52-2.686-1.66-.993-.886-1.664-1.98-1.86-2.313-.194-.334-.02-.514.147-.68.15-.15.334-.39.5-.585.168-.195.223-.334.334-.557.11-.223.056-.418-.028-.585-.083-.167-.752-1.812-1.03-2.48-.27-.65-.545-.562-.752-.573l-.64-.011c-.223 0-.585.083-.892.418-.306.334-1.168 1.14-1.168 2.782 0 1.642 1.196 3.228 1.363 3.45.167.223 2.354 3.595 5.703 5.04.797.344 1.418.55 1.902.703.799.254 1.526.218 2.101.132.641-.096 1.976-.808 2.254-1.588.279-.78.279-1.448.195-1.588-.083-.14-.306-.223-.64-.39z"/>
+    <path d="M16.004 2.667c-7.363 0-13.333 5.97-13.333 13.333 0 2.353.615 4.56 1.69 6.475L2.667 29.333l6.99-1.833a13.27 13.27 0 0 0 6.347 1.617h.006c7.363 0 13.333-5.97 13.333-13.333S23.367 2.667 16.004 2.667zm0 24.093a11.06 11.06 0 0 1-5.64-1.548l-.404-.24-4.148 1.088 1.108-4.044-.264-.415a11.06 11.06 0 0 1-1.696-5.9c0-6.13 4.99-11.12 11.128-11.120 6.13 0 11.12 4.99 11.12 11.12 0 6.13-4.99 11.06-11.204 11.06zm6.096-8.32c-.334-.167-1.976-.975-2.282-1.086-.306-.11-.53-.167-.752.167-.223.334-.865 1.086-1.060 1.31-.195.223-.39.25-.724.083-.334-.167-1.41-.52-2.686-1.66-.993-.886-1.664-1.98-1.860-2.313-.194-.334-.020-.514.147-.68.15-.15.334-.39.5-.585.168-.195.223-.334.334-.557.11-.223.056-.418-.028-.585-.083-.167-.752-1.812-1.030-2.48-.27-.65-.545-.562-.752-.573l-.64-.011c-.223 0-.585.083-.892.418-.306.334-1.168 1.14-1.168 2.782 0 1.642 1.196 3.228 1.363 3.45.167.223 2.354 3.595 5.703 5.04.797.344 1.418.55 1.902.703.799.254 1.526.218 2.101.132.641-.096 1.976-.808 2.254-1.588.279-.78.279-1.448.195-1.588-.083-.14-.306-.223-.64-.39z"/>
   </svg>
 </a>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
