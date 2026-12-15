@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="assets/logo-simbolo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -33,22 +33,48 @@
 
 <main id="topo">
 
-  <!-- DOBRA 1 — HERÓI -->
+  <!-- DOBRA 1 — HERÓI (diagramação inspirada na referência: imagem central, título com destaque, botão em pílula) -->
   <section class="hero" id="hero">
-    <div class="hero__text">
-      <p class="eyebrow reveal">Administração de condomínios 100% online</p>
-      <h1 class="hero__title reveal">Ser síndico não significa sacrificar a sua vida.</h1>
-      <p class="hero__sub reveal">
-        A Digital Cond administra o seu condomínio de forma 100% online. Financeiro,
-        assembleias e documentação resolvidos sem papel e sem fila, com resposta rápida
-        e um custo que cabe no orçamento do condomínio.
-      </p>
-      <div class="hero__actions reveal">
-        <a class="btn btn--primary" href="https://wa.me/558399277906?text=Ol%C3%A1!%20Quero%20pedir%20uma%20proposta%20pra%20administra%C3%A7%C3%A3o%20do%20meu%20condom%C3%ADnio." target="_blank" rel="noopener">Pedir proposta no WhatsApp</a>
-        <a class="link-arrow" href="#video">Ver como funciona <span aria-hidden="true">›</span></a>
+    <div class="hero__ghosts" aria-hidden="true">
+      <div class="hero__col hero__col--l">
+        <span class="hcard hcard--a"><span class="tg" aria-hidden="true"><span>ON</span></span><b>Financeiro:<br>on</b></span>
+        <span class="hcard hcard--b"><span class="tg" aria-hidden="true"><span>ON</span></span><b>Assembleia:<br>on</b></span>
+        <span class="hcard hcard--w"><span class="tg" aria-hidden="true"><span>ON</span></span><b>Documentos:<br>on</b></span>
+        <span class="hcard hcard--c"><span class="tg" aria-hidden="true"><span>ON</span></span><b>Garantidora:<br>on</b></span>
+      </div>
+      <div class="hero__col hero__col--r">
+        <span class="hcard hcard--d"><span class="tg" aria-hidden="true"><span>ON</span></span><b>Suporte:<br>on</b></span>
+        <span class="hcard hcard--a"><span class="tg" aria-hidden="true"><span>ON</span></span><b>Transição:<br>on</b></span>
+        <span class="hcard hcard--c"><span class="tg" aria-hidden="true"><span>ON</span></span><b>Boletos:<br>on</b></span>
+        <span class="hcard hcard--w"><span class="tg" aria-hidden="true"><span>ON</span></span><b>Prestação de contas:<br>on</b></span>
       </div>
     </div>
-    <p class="hero__trust">Proposta em até 24h · Sem fidelidade · Atendimento direto com quem administra</p>
+
+    <div class="hero__visual">
+      <span class="hero__panel" aria-hidden="true"></span>
+      <!--
+        IMAGEM DO TOPO: quando a foto gerada no ChatGPT estiver pronta, salve em assets/hero-pessoa.png
+        (fundo transparente) e troque o src abaixo por "assets/hero-pessoa.png".
+        Enquanto isso, o mascote ocupa o lugar.
+      -->
+      <img class="hero__img hero__img--mascote" src="assets/mascote.webp" width="1203" height="1307" alt="Mascote da Digital Cond segurando um celular">
+      <span class="hero__badge hero__badge--marca" aria-hidden="true">Digital Cond <span class="tg" aria-hidden="true"><span>ON</span></span></span>
+      <span class="hero__badge hero__badge--canto" aria-hidden="true">Administração<br>100% digital</span>
+      <span class="hero__badge hero__badge--pill" aria-hidden="true">100% online <span class="tg" aria-hidden="true"><span>ON</span></span></span>
+    </div>
+
+    <div class="hero__text">
+      <h1 class="hero__title reveal"><mark>Ser síndico não significa</mark> sacrificar a sua vida. <em>Nós cuidamos da gestão,</em> o seu tempo volta pra você.</h1>
+      <p class="hero__sub reveal">
+        <b>A Digital Cond administra o seu condomínio</b> de forma <em>100% online.</em>
+        Financeiro, assembleias e documentação resolvidos sem papel e sem fila,
+        com <em>resposta rápida</em> e <b>um custo que cabe <u>no orçamento do condomínio.</u></b>
+      </p>
+      <a class="hero__cta reveal" href="https://wa.me/558399277906?text=Ol%C3%A1!%20Quero%20pedir%20uma%20proposta%20pra%20administra%C3%A7%C3%A3o%20do%20meu%20condom%C3%ADnio." target="_blank" rel="noopener">
+        Quero uma proposta pro meu condomínio
+        <span class="hero__cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </a>
+    </div>
   </section>
 
   <!-- FAIXA "ASSISTA AO VÍDEO" (duas fitas cruzadas passando) -->
