@@ -200,6 +200,7 @@ a:focus-visible, button:focus-visible, .rail:focus-visible {
   overflow: hidden;
   transform-origin: 50% 0;
   will-change: transform;
+  backface-visibility: hidden;
 }
 .hero__media img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; object-position: 60% 50%; }
 
@@ -469,6 +470,7 @@ a:focus-visible, button:focus-visible, .rail:focus-visible {
   text-transform: uppercase;
   filter: blur(5px);
   opacity: 0.85;
+  contain: paint;
 }
 .ghost--1 { left: -4%; background: var(--blue-dark); color: rgba(0, 0, 0, 0.55); }
 .ghost--2 { left: 13%; top: 30%; background: #fff; color: rgba(0, 0, 0, 0.5); }
@@ -715,6 +717,7 @@ a:focus-visible, button:focus-visible, .rail:focus-visible {
 
 /* ---------- Mascote flutuante ---------- */
 .mascote {
+  will-change: transform;
   position: fixed;
   left: 20px;
   bottom: 16px;

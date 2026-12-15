@@ -1,25 +1,21 @@
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const gsapReady = !!(window.gsap && window.ScrollTrigger);
 
-// ---------- Rolagem suave (Lenis) ligada ao GSAP ----------
-let lenis = null;
+// Rolagem nativa do navegador (a mais leve e estável). Os links internos
+// deslizam via CSS (scroll-behavior: smooth). Não usar bibliotecas de
+// "smooth scroll" aqui: elas causavam travadas e saltos na rolagem.
 if (gsapReady) gsap.registerPlugin(ScrollTrigger);
-if (gsapReady && window.Lenis && !prefersReducedMotion) {
-  lenis = new Lenis({ duration: 1.1, smoothWheel: true });
-  lenis.on("scroll", ScrollTrigger.update);
-  gsap.ticker.add((time) => lenis.raf(time * 1000));
-  gsap.ticker.lagSmoothing(0);
 
-  // Links internos passam pelo Lenis para manter a rolagem suave
-  document.querySelectorAll('a[href^="#"]').forEach((a) => {
-    a.addEventListener("click", (e) => {
-      const target = document.querySelector(a.getAttribute("href"));
-      if (!target) return;
-      e.preventDefault();
-      lenis.scrollTo(target, { offset: -80 });
-    });
-  });
-}
+// Agrupa o trabalho feito durante a rolagem em um único quadro de animação
+const onScrollFrame = (fn) => {
+  let queued = false;
+  const run = () => { queued = false; fn(); };
+  window.addEventListener("scroll", () => {
+    if (!queued) { queued = true; requestAnimationFrame(run); }
+  }, { passive: true });
+  window.addEventListener("resize", fn);
+  fn();
+};
 
 // ---------- Navegação: fica clara sobre as seções claras ----------
 const nav = document.getElementById("header");
@@ -33,8 +29,7 @@ const updateNav = () => {
   });
   nav.classList.toggle("is-light", !overDark);
 };
-window.addEventListener("scroll", updateNav, { passive: true });
-updateNav();
+onScrollFrame(updateNav);
 
 // ---------- Entrada dos elementos (fade + subida) ----------
 const reveals = document.querySelectorAll(".reveal");
@@ -85,17 +80,19 @@ document.querySelectorAll("[data-scrub]").forEach((el) => {
   const spans = el.querySelectorAll(".w");
   if (prefersReducedMotion) { spans.forEach((s) => s.classList.add("on")); return; }
 
+  let lastLit = -1;
   const paint = () => {
     const r = el.getBoundingClientRect();
     const vh = window.innerHeight;
-    // começa a acender quando o topo do texto chega a 85% da tela e termina em 35%
+    if (r.bottom < -vh || r.top > vh * 2) return; // fora da tela: nada a fazer
+    // começa a acender quando o topo do texto chega a 85% da tela
     const progress = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.5)));
     const lit = Math.round(progress * spans.length);
+    if (lit === lastLit) return;
+    lastLit = lit;
     spans.forEach((s, i) => s.classList.toggle("on", i < lit));
   };
-  window.addEventListener("scroll", paint, { passive: true });
-  window.addEventListener("resize", paint);
-  paint();
+  onScrollFrame(paint);
 });
 
 // ---------- Carrossel "O que fazemos" ----------
@@ -114,16 +111,14 @@ if (rail) {
   });
 }
 
-// ---------- Fundo da seção "Tudo em um único lugar": cartões desfocados se movem levemente ----------
-if (gsapReady && !prefersReducedMotion) {
-  gsap.utils.toArray(".ghost").forEach((g, i) => {
-    gsap.to(g, {
-      y: i % 2 ? -60 : 60,
-      rotate: i % 2 ? 4 : -4,
-      ease: "none",
-      scrollTrigger: { trigger: ".tudo", start: "top bottom", end: "bottom top", scrub: true },
-    });
-  });
+// Os cartões desfocados do fundo da seção "Tudo em um único lugar" ficam parados:
+// animar elementos com desfoque pesa muito na rolagem.
+
+// Recalcula as posições dos efeitos quando imagens e fontes terminam de carregar,
+// para nada "pular" no meio da rolagem
+if (gsapReady) {
+  window.addEventListener("load", () => ScrollTrigger.refresh());
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
 }
 
 // ---------- Vídeo de apresentação ----------
