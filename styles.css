@@ -518,9 +518,9 @@ a:focus-visible, button:focus-visible, .rail:focus-visible {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px 8px;
+  gap: 12px 20px;
 }
-.pills li { display: flex; flex-wrap: wrap; justify-content: center; }
+.pills li { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 
 .pill {
   display: inline-flex;
@@ -536,7 +536,7 @@ a:focus-visible, button:focus-visible, .rail:focus-visible {
 .pill--b { background: var(--blue-light); color: var(--black); }
 .pill--c { background: var(--blue-dark); color: #fff; }
 .pill--w { background: #fff; color: var(--black); }
-.pill--o { border: 2px solid rgba(255, 255, 255, 0.85); color: #fff; margin-left: -6px; }
+.pill--o { border: 2px solid rgba(255, 255, 255, 0.85); color: #fff; }
 
 .tudo__bonus {
   margin: 32px auto 0;
