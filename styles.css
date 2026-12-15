@@ -327,6 +327,9 @@ a:focus-visible, button:focus-visible, .rail:focus-visible {
 
 /* ---------- Vídeo (inspirado no print de referência) ---------- */
 .video {
+  /* sobe 2px por cima da faixa para não aparecer fresta entre as duas */
+  position: relative;
+  margin-top: -2px;
   background:
     radial-gradient(90% 55% at 50% 38%, rgba(124, 195, 234, 0.75) 0%, transparent 70%),
     linear-gradient(180deg, #3E9BD3 0%, #8DCAEC 100%);
